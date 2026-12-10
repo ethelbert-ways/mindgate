@@ -66,7 +66,7 @@ export function MindGateHome() {
         <section className="process-section" id="how-it-works">
           <div className="process-heading"><p className="eyebrow">A CLEAR, UNHURRIED PROCESS</p><h2>Thoughtful by design.<br /><em className="font-serif">Simple by nature.</em></h2></div>
           <div className="process-steps">
-            <article><span className="step-index font-mono">01 / ARRIVE</span><h3>Verify your number</h3><p>Register with your name and WhatsApp number. A one-time code helps keep the community genuine.</p></article>
+            <article><span className="step-index font-mono">01 / ARRIVE</span><h3>Share your details</h3><p>Send your name and phone number for review by the MindGate team. No verification code is involved.</p></article>
             <article><span className="step-index font-mono">02 / CONSIDER</span><h3>Answer two questions</h3><p>Take your time. There is no clock, and your saved progress will be waiting when you return.</p></article>
             <article><span className="step-index font-mono">03 / REFLECT</span><h3>Get a fair review</h3><p>Responses are considered against a consistent rubric. Uncertain cases receive human review.</p></article>
           </div>
