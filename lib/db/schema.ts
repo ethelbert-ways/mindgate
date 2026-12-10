@@ -1,4 +1,4 @@
-import { boolean, pgTable, text, timestamp } from 'drizzle-orm/pg-core'
+import { boolean, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core'
 
 export const user = pgTable('user', {
   id: text('id').primaryKey(),
@@ -49,4 +49,16 @@ export const verification = pgTable('verification', {
   expiresAt: timestamp('expiresAt', { withTimezone: true, mode: 'date' }).notNull(),
   createdAt: timestamp('createdAt', { withTimezone: true, mode: 'date' }),
   updatedAt: timestamp('updatedAt', { withTimezone: true, mode: 'date' }),
+})
+
+export const participant = pgTable('participants', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  fullName: text('full_name').notNull(),
+  phoneCiphertext: text('phone_ciphertext').notNull(),
+  phoneLookupHash: text('phone_lookup_hash').notNull().unique(),
+  phoneVerified: boolean('phone_verified').notNull().default(false),
+  status: text('status').notNull().default('registered'),
+  privacyAcknowledgedAt: timestamp('privacy_acknowledged_at', { withTimezone: true, mode: 'date' }),
+  createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
 })

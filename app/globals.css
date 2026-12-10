@@ -161,6 +161,18 @@ h2 { font-size: clamp(34px, 4.4vw, 59px); font-weight: 430; letter-spacing: -.06
 .setup-notice { display: flex; gap: 15px; max-width: 700px; padding: 18px 20px; border: 1px solid var(--border); color: var(--primary); background: var(--secondary); }
 .setup-notice svg { flex: 0 0 auto; width: 18px; height: 18px; }
 .setup-notice p { margin: 0; font-size: 13px; line-height: 1.7; }
+.registration-form { display: flex; flex-direction: column; gap: 12px; max-width: 480px; }
+.registration-form > label:not(.privacy-ack) { margin-top: 7px; color: var(--foreground); font-size: 12px; }
+.registration-form > input:not([type="checkbox"]) { width: 100%; min-height: 50px; padding: 0 14px; border: 1px solid var(--border); border-radius: 0; color: var(--foreground); background: var(--card); font: inherit; }
+.registration-form input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.registration-hint, .registration-caption { margin: -4px 0 2px; color: var(--muted-foreground); font-size: 12px; line-height: 1.65; }
+.privacy-ack { display: flex; align-items: flex-start; gap: 10px; margin: 10px 0 3px; color: var(--muted-foreground); font-size: 12px; line-height: 1.6; }
+.privacy-ack input { width: 17px; height: 17px; flex: 0 0 auto; margin: 1px 0 0; accent-color: var(--primary); }
+.privacy-ack a { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
+.registration-submit { min-height: 50px; padding: 0 18px; border: 0; color: var(--primary-foreground); background: var(--primary); font: inherit; font-size: 13px; cursor: pointer; }
+.registration-submit:disabled { cursor: wait; opacity: .65; }
+.registration-message { margin: 2px 0 0; color: var(--primary); font-size: 13px; line-height: 1.65; }
+.registration-message.is-error { color: var(--foreground); }
 .bank-browser { max-width: 100%; }
 .bank-controls { display: grid; grid-template-columns: 1fr 240px 170px; gap: 10px; }
 .search-control, .select-control { display: flex; min-height: 48px; align-items: center; gap: 11px; padding: 0 14px; border: 1px solid var(--border); background: var(--card); }
@@ -186,6 +198,19 @@ h2 { font-size: clamp(34px, 4.4vw, 59px); font-weight: 430; letter-spacing: -.06
 .admin-dashboard { max-width: 730px; padding: 28px 0; border-top: 1px solid var(--border); }
 .admin-dashboard h2 { margin: 12px 0; font-size: 28px; }
 .admin-dashboard > p:not(.eyebrow) { color: var(--muted-foreground); font-size: 14px; line-height: 1.7; }
+.admin-participants { max-width: 760px; margin-top: 42px; }
+.admin-participants-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; padding-bottom: 17px; border-bottom: 1px solid var(--border); }
+.admin-participants-heading .eyebrow { margin-bottom: 11px; }
+.admin-participants-heading h2 { margin: 0; font-size: 26px; }
+.admin-participant-count, .admin-participant time, .admin-participants-note { color: var(--muted-foreground); font-size: 12px; }
+.admin-participant-count { margin: 0; white-space: nowrap; }
+.admin-participant-list { border-top: 1px solid var(--border); }
+.admin-participant { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--border); }
+.admin-participant h3 { margin: 0 0 5px; font-size: 15px; font-weight: 550; }
+.admin-participant a { color: var(--primary); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.admin-participant time { flex: 0 0 auto; }
+.admin-participants-empty { padding: 20px 0; color: var(--muted-foreground); font-size: 13px; }
+.admin-participants-note { margin-top: 13px; }
 
 @media (max-width: 900px) {
   .hero-section { min-height: 590px; padding-top: 86px; grid-template-columns: 1fr .7fr; }
@@ -242,6 +267,9 @@ h2 { font-size: clamp(34px, 4.4vw, 59px); font-weight: 430; letter-spacing: -.06
   .footer-bottom { gap: 10px; font-size: 8px; }
   .interior-main { padding: 65px 7% 90px; }
   .interior-main h1 { font-size: clamp(46px, 12vw, 68px); }
+  .admin-participants-heading { align-items: start; flex-direction: column; }
+  .admin-participant { align-items: start; flex-direction: column; gap: 8px; }
+  .admin-participant time { font-size: 11px; }
   .interior-lead { margin-bottom: 35px; font-size: 15px; }
   .bank-controls { grid-template-columns: 1fr; }
   .search-control { grid-column: auto; }
